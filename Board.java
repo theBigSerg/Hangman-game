@@ -80,6 +80,19 @@ public class  Board
     
   }
 
+	public double pointsForLetter(String guess){
+		String individualLetters = "abcdefghijklmnopqrstuvwxyz";
+		String[] letters = new String[26];
+		double[] points = {0.3,1.64,0.88,.57,.2,1.12,1.23,0.4,0.35,16.34,3.06,0.62,1.02,0.37,0.33,1.29,24.50,0.41,0.39,0.27,0.88,2.45,1.02,16.34,1.23,35};
+
+		for(int i = 0; i < 26; i++){
+			letters[i] = individualLetters.substring(i,i+1);
+			if(letters[i].equals(guess.toLowerCase())){
+				return points[i];
+			}
+		}
+		return 0;	
+	}
 
   /* ---------- provided code, do not modify ---------- */
   public void setLetterValue()
@@ -177,4 +190,5 @@ public class  Board
     solvedPhrase = newSolvedPhrase;
     return foundLetter;
   } 
+
 } 
